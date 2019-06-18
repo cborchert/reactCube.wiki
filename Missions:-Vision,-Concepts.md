@@ -1,0 +1,44 @@
+Some thought on Missions
+
+```ts
+
+
+type MissionShape = {
+  // does the cube need to be solved before starting mission ? 
+  forceSolvedStart: Boolean,
+  // does this mission require a scramble step?
+  scramble: Boolean,
+  // if present, replaces the default scramble generator
+  scrambleFunction: Function,
+  // if present, the number of seconds countdown before mission starts 
+  // if 0, no countdown
+  // if null || undefined, use User defined default or 15s
+  countdown: Number,
+  // the objectives to be completed to solve the mission
+  objectives: Array<ObjectiveShape>,
+  // a sort function given to assign the order of the objectives, otherwise ordinal value will be used
+  objectiveOrder: Function,
+  // a unique id for the mission
+  id: String,
+  title: String,
+  // shown in the menu when selecting missions
+  description: String,
+  // HTML shown in a modal when the mission is first engaged
+  introHtml: String,
+  
+}
+
+type ObjectiveShape = {
+  name: String,
+  /**
+   *  A function to check whether the cube is complete
+   * The idea is that each objective should be able to be checked as a function 
+   * of either the cube's block state or the moveHistory
+   * thus each check can be passed the same arguments
+   *  (blocks, moveHistory) => { return true || false }
+   */
+  check: Function,
+  // can the user disable this step and still complete the mission?
+  isOptional: Boolean,
+};
+```
