@@ -65,7 +65,18 @@ For me, the missions are the cornerstone of this app. They represent a user's wa
 
 An example of a mission might be: `Solve the cube` or `Practice OLL algorithms` or `Practice common triggers` or `Practice solving the white cross`.
 
-TO BE CONTINUED
-### Games
+TO BE CONTINUED ON OWN PAGE
 
 ### Battle
+
+To be determined. Medium priority.
+
+Concepts:
+
+- A player can battle another player. First to solve the cube, or some other, agreed upon mission
+- This can happen through matching, or invite only (Alice hosts and is given a hash, Bob connects and enters the hash to start battle)
+- Users should be able to add friends and send their currently connected friends invitations to battle. (low priority)
+
+### Games
+
+To be determined. Low priority.
