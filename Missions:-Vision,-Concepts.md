@@ -9,15 +9,15 @@ type MissionShape = {
   // does this mission require a scramble step?
   scramble: Boolean,
   // if present, replaces the default scramble generator
-  scrambleFunction: Function,
+  scrambleFunction?: Function,
   // if present, the number of seconds countdown before mission starts 
   // if 0, no countdown
   // if null || undefined, use User defined default or 15s
-  countdown: Number,
+  countdown?: Number,
   // the objectives to be completed to solve the mission
   objectives: Array<ObjectiveShape>,
   // a sort function given to assign the order of the objectives, otherwise ordinal value will be used
-  objectiveOrder: Function,
+  objectiveOrder?: Function,
   // a unique id for the mission
   id: String,
   title: String,
@@ -31,7 +31,7 @@ type MissionShape = {
 type ObjectiveShape = {
   name: String,
   /**
-   *  A function to check whether the cube is complete
+   * A function to check whether the cube is complete
    * The idea is that each objective should be able to be checked as a function 
    * of either the cube's block state or the moveHistory
    * thus each check can be passed the same arguments
@@ -42,3 +42,40 @@ type ObjectiveShape = {
   isOptional: Boolean,
 };
 ```
+
+As for the mission context
+
+```ts
+type MissionContextShape = {
+  selectedMission: Object,
+  movementHistory: Array<MovementHistoryItem>,
+  missionHistory: Array<MissionHistoryItem>,
+  scrambleHistory: Array<MovementHistoryItem>,
+  scrambleStep: String,
+  tps: Number,
+  fluidity: Number,
+  objectiveTimes: Array<Number>,
+  countdownStartTime: Number,
+  countdownComplete: Boolean,
+  startTime: Number,
+  endTime: Number,
+  didFail: Boolean,
+  didComplete: Boolean,
+}
+
+type MovementHistoryItem = {
+  // the turn string
+  value: String, 
+  // the time stamp (absolute! not ms since last entry)
+  time: Number
+}
+
+type MissionHistoryItem = {
+  id: String,
+  movementHistory: Array<HistoryItem>, 
+  objectiveTimes: Array<Number>,
+  tps: Number,
+  fluidity: Number
+}
+
+  
