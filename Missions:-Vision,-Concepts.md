@@ -69,7 +69,7 @@ type MissionContextShape = {
 type MovementHistoryItem = {
   // the turn string
   value: String, 
-  // the time stamp (absolute! not ms since last entry)
+  // the time stamp (time in ms from start?)
   time: Number
 }
 
