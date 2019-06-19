@@ -1,4 +1,6 @@
-Some thought on Missions
+Some thought on Missions.
+
+## Data structure for missions and objectives
 
 ```ts
 
@@ -43,7 +45,8 @@ type ObjectiveShape = {
 };
 ```
 
-As for the mission context
+
+## Data structure for mission context
 
 ```ts
 type MissionContextShape = {
@@ -78,4 +81,5 @@ type MissionHistoryItem = {
   fluidity: Number
 }
 
-  
+```
+
