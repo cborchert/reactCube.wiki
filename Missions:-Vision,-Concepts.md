@@ -52,11 +52,14 @@ type ObjectiveShape = {
 type MissionContextShape = {
   selectedMission: Object,
   movementHistory: Array<MovementHistoryItem>,
-  missionHistory: Array<MissionHistoryItem>,
+  // better in usercontext?
+  // missionHistory: Array<MissionHistoryItem>,
   scrambleHistory: Array<MovementHistoryItem>,
   scrambleStep: String,
-  tps: Number,
-  fluidity: Number,
+  // computed properties
+  // tps: Number,
+  // how to calculate ? 
+  // fluidity: Number,
   objectiveTimes: Array<Number>,
   countdownStartTime: Number,
   countdownComplete: Boolean,
@@ -64,6 +67,7 @@ type MissionContextShape = {
   endTime: Number,
   didFail: Boolean,
   didComplete: Boolean,
+  didCancel: Boolean,
 }
 
 type MovementHistoryItem = {
@@ -73,6 +77,7 @@ type MovementHistoryItem = {
   time: Number
 }
 
+// To be used to user context ? 
 type MissionHistoryItem = {
   id: String,
   movementHistory: Array<HistoryItem>, 
