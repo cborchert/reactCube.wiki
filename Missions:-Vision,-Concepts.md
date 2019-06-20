@@ -11,6 +11,7 @@ Now with shitty lo-fi mock ups!
 #### Elements: 
  - A: The selected mission name
  - B: Button to open Mission Select Menu (1B)
+ - C: Start button to go to the next step
 
 ### 1B Mission Select (Menu)
 
