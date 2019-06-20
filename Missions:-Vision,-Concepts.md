@@ -2,7 +2,7 @@ Some thought on Missions.
 
 ## Proposed Flow
 
-
+Now with shitty lo-fi mock ups!
 
 ### 1 Mission Start
 
